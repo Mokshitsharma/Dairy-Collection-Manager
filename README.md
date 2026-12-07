@@ -9,6 +9,18 @@
 
 </div>
 
+## Problem statement
+
+A village milk collection centre records every supplier's morning and evening milk by hand: litres, fat %,
+the rate from a chart, advances taken and what is still owed. Paper registers make mistakes in payments and
+disputes hard to settle.
+
+## Solution
+
+A small web app for the centre owner: enter each day's collection, let the app look up the rate from the
+supplier's fat-based rate chart, and keep a running ledger per supplier, including advances recovered in
+EMIs. Data lives in Supabase, protected so only the owner can read or write it.
+
 ## ✨ Highlights
 
 - Daily milk collection register and supplier rate charts
@@ -64,6 +76,33 @@ project is restored with one click in the dashboard.
   Settled entries are locked; reversing the settlement unlocks them and returns the EMI to the advances.
 - An advance can be deleted only before any EMI has been taken from it.
 
+## Architecture
+
+```
+React pages (Daily entry, Suppliers, Ledger, Advances)
+  -> src/lib (rate chart lookup by fat %, money formatting, data access)
+  -> Supabase (PostgreSQL tables + settlement functions + row-level security, owner-only Auth)
+Hosting: Vercel (static build)
+```
+
+## Tech stack
+
+JavaScript, React, Vite, React Router, Supabase (PostgreSQL, Auth, row-level security), Vercel.
+
+## Results
+
+- Rates come from each supplier's own chart, so no rate is typed by hand.
+- Runs entirely on free tiers; the anon key is safe in the browser because row-level security blocks anyone
+  who is not the signed-in owner.
+
+## Limitations and future work
+
+- One owner login; no staff roles yet.
+- No SMS or WhatsApp slip to suppliers; printable daily slips would help.
+
+
 ---
 
 <div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->
